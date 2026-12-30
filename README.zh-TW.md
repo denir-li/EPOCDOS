@@ -142,7 +142,7 @@ EPOC 的資料夾可以直接當成 DOS 磁碟機，DOS 裡不必載入驅動程
     (cd ../DTRE && python3 tools/dfont/mkcp.py big5 -o DTRE.CP)
 
 `DTRE09.GDR`、`DTRE07.GDR` 用 DTRE 的 `tools/mkfonts.py` 製作，見它的[字型工具說明](https://github.com/denir-li/DTRE/blob/HEAD/tools/dfont/README.zh-TW.md)。
-目前以 DTRE `749f497`、DIME `9895ce9` 測試。
+目前以 DTRE `6a4dd96`、DIME `16b080b` 測試。
 
 ### Linux 版
 

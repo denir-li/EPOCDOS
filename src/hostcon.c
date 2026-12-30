@@ -55,8 +55,25 @@ static int event(Host *h, u32 e)
 /* 平常按鍵直接進佇列。程式接管 INT 9 時改排進 ev[]，跟在掃描碼後面，等程式真的把掃描碼交給 BIOS 才進佇列。
    Keys normally go straight to the queue.  When a program has hooked INT 9 they line up in ev[] behind their scan
    code, and reach the queue only if the program passes that code on to the BIOS. */
-int hc_key(Host *h, u16 ax) { return hooked(h) ? event(h, 0x10000u | ax) : push(h, ax, 1); }
-void hc_scan(Host *h, u8 scan, int down) { if (scan && hooked(h)) event(h, down == 1 ? scan : down ? scan | 0x20080u : scan | 0x80u); }
+int hc_key(Host *h, u16 ax) { return hooked(h) || h->evh != h->evt ? event(h, 0x10000u | ax) : push(h, ax, 1); }
+void hc_scan(Host *h, u8 scan, int down) { if (scan && hooked(h)) event(h, down == 1 ? scan : down == 3 ? scan | 0x20000u : down ? scan | 0x20080u : scan | 0x80u); }
+/* Alt 旗標先設，字母等 40,000 個指令再送。FreeDOS EDIT 若在同一輪輪詢裡讀到兩者，放開 Alt 時會當成單獨按了
+   Alt，把剛開的選單關掉。旗標由前端在按鍵送完後清除。
+   Sets the Alt flag first and sends the letter 40,000 instructions later.  If FreeDOS EDIT finds both in one round of
+   polling, it takes the release of Alt for Alt pressed alone and closes the menu it has just opened.  The frontend
+   clears the flag once the key has been delivered. */
+void hc_alt(Host *h, u16 ax)
+{
+    h->cpu->m[0x417] = 8;
+    hc_scan(h, 0x38, 1);
+    hc_scan(h, (u8)(ax >> 8), 3);
+    if (h->evh == h->evt) h->evtime = h->cpu->total;
+    event(h, (hooked(h) ? 0x10000u : 0x30000u) | ax);
+    /* 有些程式會把最後放開的 Alt 當成單獨按 Alt，所以 Alt 先放、字母後放
+       Some programs take an Alt released last for Alt alone, so it goes up before the letter */
+    hc_scan(h, 0x38, 2);
+    hc_scan(h, (u8)(ax >> 8), 0);
+}
 int  hc_waiting(const Host *h) { return h->evh != h->evt || h->qh != h->qt; }
 /* 一次最多觸發一個 INT 9。掃描碼放在 60h 埠，然後像硬體一樣進入中斷；IF=0 時下次再試。
    Raises at most one INT 9 per call: the scan code goes to port 60h, then the interrupt is entered as the hardware

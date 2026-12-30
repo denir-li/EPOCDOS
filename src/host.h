@@ -90,9 +90,11 @@ typedef struct Host {
 void hc_init(Host *h, Cpu *c, TextPage *t);
 void hc_boot(Host *h, const u8 *bios, u32 len); /* 載入 BIOS，從 A: 開機 / load the BIOS, boot A: */
 int  hc_key(Host *h, u16 ax);            /* 排入一個鍵（AH 掃描碼、AL 字元）/ queue a key */
+void hc_alt(Host *h, u16 ax);           /* Alt+鍵，AX = 掃描碼*256 / Alt with a key, AX = scan code * 256 */
 /* 實體鍵按下、放開（XT 掃描碼）。程式沒接 INT 9 時不作用，按鍵由 hc_key 送
    A physical key going down or up; matters only while a program hooks INT 9 */
-/* down：1 按下、0 放開、2 維持約 0.1 秒再放開 / 1 down, 0 up, 2 up after about 0.1 s */
+/* down：1 按下、0 放開、2 等 40,000 個指令再放開、3 等 40,000 個指令再按下
+   1 down, 0 up, 2 up after waiting 40,000 instructions, 3 down after the same wait */
 void hc_scan(Host *h, u8 scan, int down);
 void hc_pump(Host *h);                   /* 每次 cpu_run 之前呼叫 / call before each cpu_run */
 int  hc_waiting(const Host *h);          /* 還有鍵沒送完 / keys still to be delivered */

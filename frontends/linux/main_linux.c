@@ -5,7 +5,7 @@
    腳本 / script（一行一個 / one per line，UTF-8 檔由 run.py 轉成 Big5）:
      key TEXT  使用者打的 ASCII / typed ASCII      ime TEXT  輸入法送出的字 / committed by the IME
      enter | bs | esc | raw HHHH                   shot NAME
-     box off|auto|sbcs   smartbs 0|1   stats TEXT   dump（印出文字頁 / print the page） */
+     alt XX（Alt+掃描碼 / Alt with a scan code）   box off|auto|sbcs   smartbs 0|1   stats TEXT   dump（印出文字頁 / print the page） */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -110,6 +110,8 @@ int main(int c, char **v)
         else if (!strcmp(line, "bs")) hc_key(&H, 0x0E08);
         else if (!strcmp(line, "esc")) hc_key(&H, 0x011B);
         else if (!strcmp(line, "raw")) hc_key(&H, (u16)strtoul(a, 0, 16));
+        /* 按完等程式處理，再清除 Alt 旗標，順序同 EPOC 版 / clear the Alt flag once the key is taken, as on EPOC */
+        else if (!strcmp(line, "alt")) { hc_alt(&H, (u16)(strtoul(a, 0, 16) << 8)); settle(); mem[0x417] = 0; }
         else if (!strcmp(line, "down")) { hc_scan(&H, (u8)strtoul(a, 0, 16), 1); continue; }
         else if (!strcmp(line, "up")) { hc_scan(&H, (u8)strtoul(a, 0, 16), 0); continue; }
         else if (!strcmp(line, "run")) { int i = atoi(a); while (i-- > 0) { hc_pump(&H); cpu_run(&C, 4000); refresh(); } continue; }

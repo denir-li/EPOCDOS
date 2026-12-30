@@ -790,13 +790,10 @@ static const TKeyMap KKeys[] = {
 // 沒有實體鍵的按鍵：按下、字元、放開 / a key without a physical one: make, character, break
 void CEpocDos::Press(TUint aBios, TBool aAlt)
 {
-    if (aAlt) hc_scan(&iHost, 0x38, 1);
+    if (aAlt) { hc_alt(&iHost, (u16)aBios); return; }
     hc_scan(&iHost, (u8)(aBios >> 8), 1);
     hc_key(&iHost, (u16)aBios);
-    // 先放開 Alt：FreeDOS EDIT 看到最後是放開 Alt，會打開選單
-    // Alt goes up first: FreeDOS EDIT opens its menu when an Alt release comes last
-    if (aAlt) hc_scan(&iHost, 0x38, 2);
-    hc_scan(&iHost, (u8)(aBios >> 8), aAlt ? 0 : 2);
+    hc_scan(&iHost, (u8)(aBios >> 8), 2);
 }
 
 // 實體鍵的按下和放開；程式沒有接鍵盤中斷時 hc_scan 不作用
@@ -848,7 +845,6 @@ void CEpocDos::MenuKey(const TKeyEvent& aKey)
     else if ((c | 0x20) >= 'a' && (c | 0x20) <= 'z') {
         // 有些程式（FreeDOS EDIT）還會看 Alt 的旗標；讀走按鍵一會兒後才放開
         // Some programs, FreeDOS EDIT among them, also look at the Alt flag; released shortly after
-        iCpu.m[0x417] = 8;
         iAlt = User::TickCount() | 1;
         Press(KAlpha[(c | 0x20) - 'a'] << 8, ETrue);
     }

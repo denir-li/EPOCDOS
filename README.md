@@ -155,7 +155,7 @@ The data files for Chinese display and input come from the same two projects:
 
 `DTRE09.GDR` and `DTRE07.GDR` are made with DTRE's `tools/mkfonts.py`; see its
 [font tools guide](https://github.com/denir-li/DTRE/blob/HEAD/tools/dfont/README.md).
-Last tested with DTRE `749f497` and DIME `9895ce9`.
+Last tested with DTRE `6a4dd96` and DIME `16b080b`.
 
 ### On Linux
 

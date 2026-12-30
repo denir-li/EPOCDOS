@@ -1,0 +1,69 @@
+key C:
+enter
+key DIR T\A
+enter
+dump
+key CLS
+enter
+key BIN\DELTREE /Y T
+enter
+key y
+enter
+key ECHO 
+ime 測試
+key  > 
+ime 台灣.TXT
+enter
+key MD 
+ime 台中目錄
+enter
+key COPY 
+ime 台灣.TXT
+key  
+ime 台中目錄
+key \
+ime 台.B
+enter
+key REN 
+ime 台灣.TXT
+key  
+ime 灣台.TXT
+enter
+key DIR
+enter
+key DIR 
+ime 台中目錄
+enter
+key COPY BIG5.TXT+BIG5.TXT TWO.TXT
+enter
+dump
+key CLS
+enter
+key CD 
+ime 台中目錄
+enter
+key DIR
+enter
+key TYPE 
+ime 台.B
+enter
+key ECHO 1 > 
+ime 中文檔.TXT
+enter
+key DIR 
+ime 中
+key *.*
+enter
+key DIR /B 
+enter
+key DEL 
+ime 中
+key *.*
+enter
+key CD ..
+enter
+key ECHO Y > Y.TXT
+enter
+key DIR /W 
+enter
+dump

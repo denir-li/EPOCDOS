@@ -1,0 +1,39 @@
+version = 1
+SPDX-PackageName = "EPOCDOS"
+SPDX-PackageDownloadLocation = "https://github.com/denir-li/epocdos"
+
+# 著作權人；授權看各檔標頭 / copyright holder; licences are in each file
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Denir Li"
+
+[[annotations]]
+path = ["LICENSE", "NOTICE", "REUSE.toml", ".gitignore", ".gitattributes", "tests/*.txt", "tests/*.TXT", "samples/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Denir Li"
+SPDX-License-Identifier = "Apache-2.0 OR BSD-2-Clause-Patent"
+
+[[annotations]]
+path = "docs/*.png"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Denir Li"
+SPDX-License-Identifier = "Apache-2.0 OR BSD-2-Clause-Patent"
+
+[[annotations]]
+path = "DCO"
+precedence = "override"
+SPDX-FileCopyrightText = "2004, 2006 The Linux Foundation and its contributors"
+SPDX-License-Identifier = "LicenseRef-DCO"
+
+[[annotations]]
+path = ["third_party/bios.asm", "third_party/MIT-8086tiny.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = "2013-2014 Adrian Cable"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "third_party/OFL-*.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "2020-2022 Cen-cyun Liu / Luke Liu, fancy type foundry"
+SPDX-License-Identifier = "OFL-1.1"

@@ -1,0 +1,19 @@
+# 建置產物 / build products
+/build/
+/out*/
+__pycache__/
+*.o
+*.marm
+# 下載的磁片與字型 / downloaded floppy and fonts
+/third_party/download/
+# 不可提交的第三方內容 / third-party material that must stay out
+*.img
+*.chd
+*.rom
+*.ROM
+*.ttf
+*.FNT
+*.DTB
+*.GDR
+*.EXE
+*.COM

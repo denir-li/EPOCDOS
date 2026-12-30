@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# 這些檔案的 Big5 編碼和 CRLF 不能變 / Big5 and CRLF must stay as they are
+tests/*.TXT -text
+samples/c/* -text
+third_party/** -text
+*.png binary

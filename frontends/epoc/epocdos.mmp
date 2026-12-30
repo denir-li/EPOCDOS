@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: Apache-2.0 OR BSD-2-Clause-Patent
+TARGET          epocdos.exe
+TARGETTYPE      exe
+UID             0 0
+PROJECT         epocdos
+SUBPROJECT      frontends/epoc
+SOURCE          EpocDos.cpp
+SUBPROJECT      src
+SOURCE          cpu86.c cpu86arm.c textpage.c hostcon.c video.c hostfs.c
+SUBPROJECT      dtre/frontends/epoc
+SOURCE          DtreFace.cpp
+SUBPROJECT      dtre/core/src
+SOURCE          dtre_blit.c dtre_font.c
+SUBPROJECT      dime/frontends/epoc
+SOURCE          epglue.c
+SUBPROJECT      dime/core/src
+SOURCE          dime.c dime_phrase.c dime_table.c dime_util.c
+SUBPROJECT      dime/frontends/dos
+SOURCE          doskey.c
+SUBPROJECT      dime/frontends/uefi
+SOURCE          efikey.c
+USERINCLUDE     . \epocdos\src \epocdos\dtre\core\include \epocdos\dtre\frontends\epoc \epocdos\dime\core\include \epocdos\dime\core\src \epocdos\dime\frontends\epoc \epocdos\dime\frontends\dos \epocdos\dime\frontends\uefi
+SYSTEMINCLUDE   \epoc32\include \epocdos\frontends\epoc\compat
+LIBRARY         euser.lib efsrv.lib ws32.lib gdi.lib fbscli.lib fntstr.lib

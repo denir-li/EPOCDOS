@@ -1,0 +1,15 @@
+key C:CGATEST
+enter
+shot g1-320
+key x
+shot g2-palette
+key x
+shot g3-scroll
+key x
+shot g4-640
+key x
+shot g5-40col
+key x
+shot g6-page1
+key x
+shot g7-back

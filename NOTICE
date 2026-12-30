@@ -1,0 +1,37 @@
+EPOCDOS
+Copyright (c) 2026 Denir Li
+https://github.com/denir-li/epocdos
+Licensed under Apache-2.0 OR BSD-2-Clause-Patent (see LICENSE; SPDX in each file or REUSE.toml).
+
+Third-party material in this repository
+---------------------------------------
+* third_party/bios.asm : the BIOS of 8086tiny (https://github.com/adriancable/8086tiny),
+  Copyright (c) 2013-2014 Adrian Cable.  MIT, text in third_party/MIT-8086tiny.txt.
+  tools/patch_bios.py modifies it at build time; EPOCDOS.BIO is built from it.
+
+* docs/*.png : screenshots of EPOCDOS under MAME.  Their text is drawn with BoutiqueBitmap.
+
+Not in this repository, downloaded by tools/fetch.sh and tools/mkcpack.py
+----------------------------------------------------
+* BoutiqueBitmap 9x9 and 7x7 (https://github.com/scott0107000/BoutiqueBitmap9x9 and .../BoutiqueBitmap7x7),
+  Cen-cyun Liu / Luke Liu, fancy type foundry.  SIL Open Font License 1.1, texts in
+  third_party/OFL-BoutiqueBitmap9x9.txt and OFL-BoutiqueBitmap7x7.txt.
+  EPOCDOS.FNT is derived from them and stays under the OFL.
+* OpenDC 0.8 (https://github.com/the-grue/OpenDC), the DeSmet C compiler, GPL-2.0-or-later, downloaded by
+  tools/mkcpack.py.  The package it makes includes the source and the licence texts.
+* The FreeDOS boot floppy that comes with 8086tiny: many programs, mostly GPL.
+  tools/mkdosimg.py makes DOS.IMG from it and removes ALLEYCAT.EXE, a commercial game, from the copy.
+  Anyone distributing DOS.IMG must meet the terms of the programs in it, source code included.
+
+Linked into EPOCDOS.EXE
+-----------------------
+Binary packages must carry these notices as well.
+* DTRE (Denir Text Rendering Engine, https://github.com/denir-li/DTRE), Copyright (c) 2026 Denir Li and DTRE contributors,
+  Apache-2.0 OR BSD-2-Clause-Patent.
+* DIME (https://github.com/denir-li/DIME), Copyright (c) 2026 Denir Li, Apache-2.0 OR BSD-2-Clause-Patent.
+  It contains code after Gramambular2 of McBopomofo, Copyright (c) 2011-2026 Mengjuei Hsieh et al., MIT.
+  DIME's own NOTICE covers its tables (PHRASE.DTB, ASSOC.DTB).
+
+Test data, not included
+-----------------------
+* SingleStepTests 8088 and V20 (https://github.com/SingleStepTests), used by `make cputest`.

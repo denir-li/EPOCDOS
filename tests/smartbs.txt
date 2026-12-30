@@ -1,0 +1,21 @@
+key CLS
+enter
+smartbs 0
+key ECHO 
+ime 測試臺灣
+bs
+shot a-bs-stock
+bs
+bs
+key X
+enter
+dump
+smartbs 1
+key ECHO 
+ime 測試臺灣
+bs
+bs
+bs
+key X
+enter
+dump

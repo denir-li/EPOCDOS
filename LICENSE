@@ -1,0 +1,15 @@
+EPOCDOS
+
+Copyright (c) 2026 Denir Li
+
+SPDX-License-Identifier: Apache-2.0 OR BSD-2-Clause-Patent
+
+You may use EPOCDOS under either of these licenses, at your option:
+本專案可任選下列其中一種授權使用：
+
+  * Apache License 2.0                        LICENSES/Apache-2.0.txt
+  * BSD 2-Clause "Simplified" with Patent     LICENSES/BSD-2-Clause-Patent.txt
+
+Each file states its license in an SPDX line or in REUSE.toml.  Third-party
+material carries other licenses; see NOTICE.
+各檔案以 SPDX 標頭或 REUSE.toml 標示授權；第三方素材另有授權，見 NOTICE。

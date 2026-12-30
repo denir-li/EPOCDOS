@@ -1,0 +1,40 @@
+status  【祐】原型 Prototype  8086tiny + 文字頁 80×25  │ 框線：自動 │ Big5
+key CLS
+enter
+key TYPE BIG5.TXT
+enter
+shot 1-type
+box off
+key CLS
+enter
+key TYPE BOX.TXT
+enter
+shot 2-box-off
+box auto
+shot 3-box-auto
+key CLS
+enter
+key ECHO 
+ime 正體中文輸入測試，臺灣
+shot 4-ime
+bs
+bs
+shot 5-bs
+enter
+shot 6-echo
+key ECHO 
+ime 中文檔案內容：龘鑫驫嚮齉
+key  > T.TXT
+enter
+key TYPE T.TXT
+enter
+dump
+key CLS
+enter
+key EDIT BIG5.TXT
+enter
+shot 7-edit
+raw 4400
+shot 8-edit-menu
+enter
+shot 9-edit-file
